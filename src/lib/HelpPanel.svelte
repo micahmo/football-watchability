@@ -131,7 +131,7 @@
       <strong>Worth planning around</strong> rates games that have not kicked off, on the matchup
       rather than on anything that has happened. How good each team is comes from the AP poll for
       college and from nfelo's weekly power ratings for the NFL, since a record says little early in
-      a season. Sort it by rating, by time, or, on a day whose
+      a season. After four games an NFL team is never rated above its record. Sort it by rating, by time, or, on a day whose
       kickoffs fall into proper windows, by window: an NFL Sunday reads as early, late and
       primetime, which is how everybody talks about it anyway. Each week starts with a heading, and
       in the NFL the teams on bye that week.

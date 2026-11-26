@@ -147,7 +147,7 @@ The components are the same for both leagues; what feeds them is not.
 Upcoming games get a separate `anticipation` rating, driven mostly by the spread. How good the
 two teams are comes from the AP rank for college and, for the NFL, from
 [nfelo](https://github.com/greerreNFL/nfelo)'s weekly power ratings, with records standing in
-whenever those are unavailable.
+whenever those are unavailable. After four games an NFL team is never rated above its record.
 
 Why each term is shaped the way it is, and the games that forced those decisions, are in
 [docs/design-notes.md](docs/design-notes.md).

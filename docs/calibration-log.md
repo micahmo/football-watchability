@@ -118,3 +118,8 @@ Three cautions, all learned the hard way and all easy to forget:
 | 2026-11-06 | nfl | Packers at Patriots | pregame | 73, third | "only matchup of two teams with winning records... either this should go up or other one should go down" | Watching, sixth pregame-records report. The record blend moves it 0.6; the gap is the slot and line on Commanders at Giants. |
 | 2026-11-07 | cfb | Alabama at LSU | kickoff | 79 | right, "good notif" | Right. |
 
+| 2026-11-12 to 11-15 | both | whole week | live, pre, final | - | 5 of 11 right | **Ninth review.** Six NFL pregame reports, five disagreeing; the first two college verdicts on `BILLING_GRACE`. |
+| 2026-11-15 | nfl | Dolphins at Colts; Panthers at Saints | pregame | 52, tenth of 14; 74, fifth | lower, "worst game of the day?"; lower twice, "pretty bad", "maybe not as bad as the other one but not great" | **NFL quality is the worse of rating and record; closeness 0.30, quality 0.28.** Dolphins at Colts 49, twelfth. Panthers at Saints 71, still fifth, within a point of second: middling teams on a close division line is still open (watching). |
+| 2026-11-15 | nfl | 49ers at Cowboys; Vikings at Packers; Chargers at Ravens | pregame | 79, second; 77, third; 61, seventh | lower; higher; lower | Same change: Vikings at Packers second, 49ers at Cowboys third, Chargers at Ravens 52, eighth. |
+| 2026-11-12 to 11-15 | nfl | Steelers at Bengals; Commanders at Giants | pregame; 24-21 with 0:57 left, and final | 85, top; 76 and 90 | right | Right. |
+| 2026-11-14 | cfb | Utah at Arizona; Texas Tech at Oklahoma State | 10-14 and 28-20, late Q2 | 73, top; 70, second | right | Right: both carried by billing within one score. |

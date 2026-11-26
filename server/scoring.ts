@@ -993,6 +993,29 @@ const ONE_SCORE_FLOOR_FROM = 0.5;
 const ONE_SCORE_FLOOR_RAMP = 0.25;
 
 /**
+ * Games a record covers before it is trusted fully against nfelo. Week one has
+ * no record at all and week two only three possible ones, which is why nfelo
+ * replaced records in the first place, so the record phases in over four games.
+ */
+const NFL_RECORD_TRUST_GAMES = 4;
+
+/**
+ * Planning weights. College's are unchanged since nfelo's arrival. The NFL moves
+ * 0.06 from closeness to quality alongside `nflTeamQuality`. Over the same 59
+ * reports the record check alone moves 5 of 11 "lower" verdicts and 3 "right"
+ * ones, the weights alone 1 and none, and the two together 8 and 2. Taking
+ * more from closeness, or any from the television slot, moved more "right"
+ * verdicts than it fixed.
+ */
+const ANTICIPATION_WEIGHTS: Record<
+  League,
+  { closeness: number; prominence: number; quality: number; pace: number; conference: number }
+> = {
+  nfl: { closeness: 0.3, prominence: 0.26, quality: 0.28, pace: 0.11, conference: 0.05 },
+  cfb: { closeness: 0.36, prominence: 0.26, quality: 0.22, pace: 0.11, conference: 0.05 },
+};
+
+/**
  * Every number that decides what a rating comes out as, in one place.
  *
  * Not used by the scoring itself. It exists so a rating can be stamped with the
@@ -1032,6 +1055,9 @@ export const TUNING: Record<string, number> = {
   // Not a tunable: marks that NFL planning quality comes from nfelo, so reports
   // made before and after that change carry different stamps.
   nflPlanningStrength: 1,
+  nflRecordTrustGames: NFL_RECORD_TRUST_GAMES,
+  nflPlanningCloseness: ANTICIPATION_WEIGHTS.nfl.closeness,
+  nflPlanningQuality: ANTICIPATION_WEIGHTS.nfl.quality,
 };
 
 /** A short, stable stamp for `TUNING`, so two reports can be compared. */
@@ -1209,6 +1235,35 @@ export function spreadCloseness(spread: number | null): number {
   return clamp(Math.exp(-Math.pow(Math.abs(spread) / 10, 2)));
 }
 
+function gamesPlayed(record: string): number {
+  const parts = record.split("-").map(Number);
+  if (parts.length < 2 || parts.some((n) => !Number.isFinite(n))) return 0;
+  return parts.reduce((a, b) => a + b, 0);
+}
+
+/**
+ * An NFL team's planning quality: the worse of nfelo's rating and its record.
+ *
+ * nfelo can rate a losing team well, and the board then plans around a matchup
+ * Micah reads as bad: Texans at Jaguars topped its week with the Texans 2-4,
+ * Cowboys at Packers drew "aren't these both kinda bad teams?" with Dallas 2-4,
+ * and an 0-5 or 1-8 Chargers kept three games in the top half ("0-4 chargers?").
+ * Replayed over all 59 NFL pregame reports since nfelo arrived, it moves 8 of 11
+ * "lower" verdicts down and 5 of 6 "higher" ones up, against none of either
+ * before, and moves 2 of 42 "right" verdicts by two places or more.
+ *
+ * Only ever lowers a team. A good record nfelo distrusts ("the Vikings are kind
+ * of a fake 4-0") is left to nfelo. Blending the record in both directions, or
+ * replacing nfelo with it, was measured on 2026-10-28 and here, and moved far
+ * more "right" verdicts than it fixed.
+ */
+function nflTeamQuality(team: TeamSide, strength: number): number {
+  const rated = strengthQuality(strength);
+  if (team.winPct == null) return rated;
+  const trust = Math.min(1, gamesPlayed(team.record) / NFL_RECORD_TRUST_GAMES);
+  return Math.min(rated, trust * recordQuality(team.winPct) + (1 - trust) * rated);
+}
+
 export interface AnticipationInputs {
   league: League;
   spread: number | null;
@@ -1238,7 +1293,7 @@ export function anticipationScore(i: AnticipationInputs): number {
   // still leads: two evenly matched middling teams can be the pick of a week.
   const nflStrength =
     i.home.strength != null && i.away.strength != null
-      ? Math.min(strengthQuality(i.home.strength), strengthQuality(i.away.strength))
+      ? Math.min(nflTeamQuality(i.home, i.home.strength), nflTeamQuality(i.away, i.away.strength))
       : null;
   const quality =
     i.league === "nfl"
@@ -1261,10 +1316,15 @@ export function anticipationScore(i: AnticipationInputs): number {
   const pace = paceScore(i.league, 0, 0, i.overUnder);
   const conference = i.league === "nfl" ? (i.divisionGame ? 1 : 0) : i.conferenceGame ? 1 : 0;
 
+  const w = ANTICIPATION_WEIGHTS[i.league];
   const total =
     100 *
     clamp(
-      0.36 * closeness + 0.26 * prominence + 0.22 * quality + 0.11 * pace + 0.05 * conference,
+      w.closeness * closeness +
+        w.prominence * prominence +
+        w.quality * quality +
+        w.pace * pace +
+        w.conference * conference,
     );
   return Math.round(total * 10) / 10;
 }

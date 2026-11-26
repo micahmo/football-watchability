@@ -2608,3 +2608,41 @@ moved to the second half.
 - BYU at Utah, "shouldn't this be tagged one score late?": it carried `GAME ON THE LINE`, which replaces
   `ONE SCORE, LATE` once the trailing side is in the clutch window. Working as designed.
 
+
+## Ninth review (2026-11-26)
+
+Eleven reports from 2026-11-12 to 11-15, five right, then none for ten days. Reviews no longer wait
+for a Wednesday; one runs once enough reports have built up to say something.
+
+**An NFL team is no better than its record, once it has played four games.** Six of the nine NFL
+reports were on Sunday's planning list, and five of those six disagreed with it. Read back to
+October, the pregame verdicts that disagree mostly name a losing team that nfelo rates well: Texans
+at Jaguars topped its week with the Texans 2-4, Cowboys at Packers drew "aren't these both kinda bad
+teams?" with Dallas 2-4, Chargers games stayed in the top half at 0-5 and 1-8 ("0-4 chargers?"), and
+this week 49ers at Cowboys sat second with Dallas 4-6. Planning quality now takes the worse of each
+team's nfelo rating and its record, with the record phased in over the first four games because a
+week-two record is what nfelo replaced. It only ever lowers a team: a good record nfelo doubts stays
+nfelo's call. Closeness gives 0.06 of its NFL weight to quality at the same time. Replayed over all 59
+NFL pregame reports since nfelo arrived, the two together move 8 of 11 "lower" verdicts down and 5 of
+6 "higher" ones up, against none before, and move 2 of 42 "right" verdicts by two places or more.
+Either half alone does much less; the numbers are on `nflTeamQuality` and `ANTICIPATION_WEIGHTS`.
+College is unchanged.
+
+**The moves are mostly one or two places, smaller than the wording asked for.** Dolphins at Colts,
+"worst game of the day?", goes from tenth to twelfth of fourteen, not last. Panthers at Saints,
+"pretty bad", stays fifth, though within a point of second through fourth. Packers at Patriots stays
+third behind Commanders at Giants. What is left is the other half of the long-running complaint: two
+middling teams on a close division line, often in a big slot, rating high. Nothing measured so far
+moves those without moving games called right: less closeness weight, less slot weight, closeness
+scaled by quality, and crediting the better team in a mismatch were all tried. Watching.
+
+**The upset alert's 3-0 send was a minute early, not wrong.** Clemson at Duke sent one at 3-0 with
+7:06 left in the third. Requiring the underdog to lead by more than a field goal before the fourth
+quarter, replayed over all 36 games that cleared the bar since 2026-11-06, changes three of them and
+silences none: Clemson at Duke would have sent at 9-0 a minute later, Texas A&M at South Carolina at
+the start of the fourth, North Dakota State at Hawaii four minutes later. Not changed. Actual sends
+stayed at about two per Saturday after the daily cap.
+
+**College billing's first verdicts were right.** Utah at Arizona (10-14) and Texas Tech at Oklahoma
+State (28-20), both late in the second quarter and both carried by billing inside one score, were
+first and second and drew "right".
