@@ -44,7 +44,8 @@ above them, and the planning list marks each later week where it starts, both wi
 name for it, "Week 6", "Wild Card" or "Super Bowl", and in the NFL the teams on bye that week, or
 on wild card weekend the teams ESPN has down as having clinched a first-round bye. College's
 conference title weekend reads **Championship week** and its whole postseason **Bowl season**, with
-each playoff game naming its round, CFP Quarterfinal and so on, on its row and its card.
+each playoff game naming its round, CFP Quarterfinal and so on, on its row and its card. Each
+conference title game is named the same way, "SEC Championship", and counts as a conference game.
 
 NFL teams carry ESPN's clinch mark beside their name once they have one, on every list: **z**
 clinched the division, **y** a wild card, **\*** the division and a first-round bye, **e**

@@ -2387,6 +2387,13 @@ spanning six weeks, and playoff quarterfinals share New Year's Day with ordinary
 by round could not keep the list in day order. The round goes on the game instead, from its note
 ("College Football Playoff Quarterfinal at the Rose Bowl"), checked against the 2025 playoff.
 
+**A conference title game is a conference game.** ESPN marks every one of them otherwise: all ten on
+2026-12-04 and 12-05 carried `conferenceCompetition: false`, so the conference term dropped out of
+both the planning rating and live stakes on exactly the games that decide a conference. The same
+note that names the week now sets the flag and goes on the game as a chip, the conference's name
+without the sponsor ESPN gives the Big 12 ("Edward Jones Big 12 Championship"). The chip replaces
+"conference game" on the card, which would say the same thing less well.
+
 **Byes are ESPN's too.** A scoreboard fetched by date leaves `teamsOnBye` out, so each week's list
 is fetched once by week number and kept. This season's longest is six, in week 11. College has no
 list at all. Wild card weekend is the exception: ESPN lists nobody, in 2024 or 2025. The first

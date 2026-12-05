@@ -146,7 +146,10 @@ export interface Game {
    * whole postseason is the one key "3:bowls".
    */
   week: string | null;
-  /** The College Football Playoff round, "CFP Quarterfinal", or null for every other game. */
+  /**
+   * The College Football Playoff round, "CFP Quarterfinal", or a conference title
+   * game, "SEC Championship"; null for every other game.
+   */
   round: string | null;
   odds: string | null;
   /** Absolute point spread. Sign is meaningless here; `odds` carries the favorite. */

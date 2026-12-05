@@ -174,13 +174,31 @@ function playoffRound(comp: any): string | null {
  * FCS playoff, which the FBS feed also carries as "FCS Championship - Second
  * Round", nor the national one.
  */
+function conferenceTitleNote(comp: any): string | null {
+  for (const note of comp?.notes ?? []) {
+    const headline = typeof note?.headline === "string" ? note.headline.trim() : "";
+    if (/^[\w .&-]+ Championship( Game)?$/.test(headline) && !/FCS|NCAA|Playoff|National/i.test(headline)) {
+      return headline;
+    }
+  }
+  return null;
+}
+
+/**
+ * The title game's name for its chip, without a sponsor: ESPN calls the Big 12's
+ * "Edward Jones Big 12 Championship". An unknown conference keeps the whole note.
+ */
+const CONFERENCE_TITLE =
+  /\b(SEC|Big Ten|Big 12|ACC|American|Sun Belt|MAC|Mountain West|Conference USA|Pac-12) Championship\b/;
+
+function conferenceTitle(comp: any): string | null {
+  const note = conferenceTitleNote(comp);
+  if (note === null) return null;
+  return CONFERENCE_TITLE.exec(note)?.[0] ?? note.replace(/ Game$/, "");
+}
+
 function conferenceTitleGame(event: any): boolean {
-  return (event?.competitions?.[0]?.notes ?? []).some(
-    (note: any) =>
-      typeof note?.headline === "string" &&
-      /^[\w .&-]+ Championship( Game)?$/.test(note.headline.trim()) &&
-      !/FCS|NCAA|Playoff|National/i.test(note.headline),
-  );
+  return conferenceTitleNote(event?.competitions?.[0]) !== null;
 }
 
 /** ESPN's season calendar, "2:6" to "Week 6", as every scoreboard document carries it. */
@@ -244,6 +262,7 @@ function markerPlay(play: any): boolean {
 function normalize(event: any, league: League): RawGame | null {
   const comp = event?.competitions?.[0];
   if (!comp) return null;
+  const title = conferenceTitle(comp);
 
   const competitors = comp.competitors ?? [];
   const homeRaw = competitors.find((c: any) => c?.homeAway === "home");
@@ -312,14 +331,16 @@ function normalize(event: any, league: League): RawGame | null {
     down: fieldNumber(comp?.situation?.down, 1, 4),
     distance: fieldNumber(comp?.situation?.distance, 0, 99),
     driveStart: fieldNumber(comp?.situation?.lastPlay?.drive?.start?.yardLine, 0, 100),
-    conferenceGame: Boolean(comp.conferenceCompetition),
+    // ESPN does not mark a title game as a conference game, though nothing is
+    // more of one, so it lost the conference term in planning and stakes.
+    conferenceGame: Boolean(comp.conferenceCompetition) || (league === "cfb" && title !== null),
     // Filled in later from the standings feed; the scoreboard does not carry it.
     divisionGame: false,
     neutralSite: Boolean(comp.neutralSite),
     venue: comp?.venue?.fullName ?? null,
     abroad: abroadOf(comp?.venue?.address),
     week: weekKey(event, league),
-    round: league === "cfb" ? playoffRound(comp) : null,
+    round: league === "cfb" ? (playoffRound(comp) ?? title) : null,
     odds: odds?.details ?? null,
     spread: typeof spreadRaw === "number" && Number.isFinite(spreadRaw) ? Math.abs(spreadRaw) : null,
     homeSpread: typeof spreadRaw === "number" && Number.isFinite(spreadRaw) ? spreadRaw : null,
