@@ -170,6 +170,53 @@ function playoffRound(comp: any): string | null {
 }
 
 /*
+ * Bowls by the name people use, which is rarely the one on ESPN's note: the 2025
+ * postseason had "Cheez-It Citrus Bowl", "Go Bowling Military Bowl" and "Tony the
+ * Tiger Sun Bowl". A bowl whose sponsor is its name ("Duke's Mayo Bowl", "Pop-Tarts
+ * Bowl") is not listed and keeps the whole note.
+ */
+const BOWL_NAMES = [
+  "Rose", "Sugar", "Orange", "Cotton", "Fiesta", "Peach", "Citrus", "Gator", "Alamo",
+  "Sun", "Holiday", "Liberty", "Music City", "Las Vegas", "Texas", "Pinstripe",
+  "Military", "Independence", "Birmingham", "Armed Forces", "New Mexico", "Arizona",
+  "First Responder", "Fenway", "Frisco", "Boca Raton", "Hawaiʻi", "Hawaii", "Gasparilla",
+  "Myrtle Beach", "Cure", "LA", "Salute to Veterans", "New Orleans", "Camellia", "Bahamas",
+];
+
+function bowlName(text: string): string | null {
+  const cleaned = text.replace(/\s+Presented by .*$/i, "").trim();
+  if (!/ Bowl( Classic)?$/.test(cleaned)) return null;
+  for (const name of BOWL_NAMES) {
+    const bare = cleaned.replace(/ Classic$/, "");
+    if (bare === `${name} Bowl` || bare.endsWith(` ${name} Bowl`)) return `${name} Bowl`;
+  }
+  return cleaned;
+}
+
+/**
+ * What a postseason game is, for its chip: the playoff round, with the bowl that
+ * hosts it ("CFP Quarterfinal · Rose Bowl"), or an ordinary bowl's name. ESPN's
+ * note carries both: "College Football Playoff Quarterfinal at the Rose Bowl
+ * Presented by Prudential".
+ */
+function postseasonLabel(comp: any): string | null {
+  const round = playoffRound(comp);
+  for (const note of comp?.notes ?? []) {
+    const headline = typeof note?.headline === "string" ? note.headline.trim() : "";
+    if (!headline) continue;
+    if (round !== null) {
+      const host = / at the (.+)$/.exec(headline);
+      const bowl = host ? bowlName(host[1]) : null;
+      if (CFP_ROUND.test(headline)) return bowl ? `${round} · ${bowl}` : round;
+      continue;
+    }
+    const bowl = bowlName(headline);
+    if (bowl) return bowl;
+  }
+  return round;
+}
+
+/*
  * A conference title game: "SEC Championship", "Big Ten Championship". Not the
  * FCS playoff, which the FBS feed also carries as "FCS Championship - Second
  * Round", nor the national one.
@@ -340,7 +387,7 @@ function normalize(event: any, league: League): RawGame | null {
     venue: comp?.venue?.fullName ?? null,
     abroad: abroadOf(comp?.venue?.address),
     week: weekKey(event, league),
-    round: league === "cfb" ? (playoffRound(comp) ?? title) : null,
+    round: league === "cfb" ? (Number(event?.season?.type) === 3 ? postseasonLabel(comp) : title) : null,
     odds: odds?.details ?? null,
     spread: typeof spreadRaw === "number" && Number.isFinite(spreadRaw) ? Math.abs(spreadRaw) : null,
     homeSpread: typeof spreadRaw === "number" && Number.isFinite(spreadRaw) ? spreadRaw : null,

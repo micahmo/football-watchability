@@ -147,8 +147,9 @@ export interface Game {
    */
   week: string | null;
   /**
-   * The College Football Playoff round, "CFP Quarterfinal", or a conference title
-   * game, "SEC Championship"; null for every other game.
+   * What kind of game this is, for its chip: a College Football Playoff round with
+   * its host bowl, "CFP Quarterfinal · Rose Bowl"; an ordinary bowl, "Citrus Bowl";
+   * or a conference title game, "SEC Championship". Null for every other game.
    */
   round: string | null;
   odds: string | null;

@@ -2394,6 +2394,14 @@ note that names the week now sets the flag and goes on the game as a chip, the c
 without the sponsor ESPN gives the Big 12 ("Edward Jones Big 12 Championship"). The chip replaces
 "conference game" on the card, which would say the same thing less well.
 
+**Bowls are named too, and a playoff game names its bowl.** The round chip kept only the round, so
+a quarterfinal ESPN calls "College Football Playoff Quarterfinal at the Rose Bowl Presented by
+Prudential" read "CFP Quarterfinal", and ordinary bowls had nothing. A playoff game now reads "CFP
+Quarterfinal · Rose Bowl", and any other bowl its name. Names drop the sponsor where the bowl has a
+name of its own ("Cheez-It Citrus Bowl" is the Citrus Bowl) and keep it where the sponsor is the
+name ("Duke's Mayo Bowl"); checked against all 46 games of the 2025 postseason. Only postseason
+games are read for bowls, so a regular-season note cannot become a chip.
+
 **Byes are ESPN's too.** A scoreboard fetched by date leaves `teamsOnBye` out, so each week's list
 is fetched once by week number and kept. This season's longest is six, in week 11. College has no
 list at all. Wild card weekend is the exception: ESPN lists nobody, in 2024 or 2025. The first
