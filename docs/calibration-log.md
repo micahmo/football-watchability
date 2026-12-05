@@ -123,3 +123,9 @@ Three cautions, all learned the hard way and all easy to forget:
 | 2026-11-15 | nfl | 49ers at Cowboys; Vikings at Packers; Chargers at Ravens | pregame | 79, second; 77, third; 61, seventh | lower; higher; lower | Same change: Vikings at Packers second, 49ers at Cowboys third, Chargers at Ravens 52, eighth. |
 | 2026-11-12 to 11-15 | nfl | Steelers at Bengals; Commanders at Giants | pregame; 24-21 with 0:57 left, and final | 85, top; 76 and 90 | right | Right. |
 | 2026-11-14 | cfb | Utah at Arizona; Texas Tech at Oklahoma State | 10-14 and 28-20, late Q2 | 73, top; 70, second | right | Right: both carried by billing within one score. |
+| 2026-11-26 to 12-04 | both | whole week | live, pre | - | 6 of 10 right | **Tenth review.** First NFL verdicts on the record-aware planning rating: 4 right, 3 higher. |
+| 2026-12-06 | nfl | 49ers at Giants; Panthers at Vikings | pregame | 61, sixth; 62.5, third | higher twice, "second best game of the non Prime Time window?"; higher, "better than pats bills" | Watching: the Giants' 7-3-1 outruns their nfelo rating, and records only ever lower a team. Letting them lift moves the Giants game one place and drops the Vikings game one. |
+| 2026-11-26 to 12-06 | nfl | Chiefs at Bills; 49ers at Seahawks; Broncos at Steelers; Jaguars at Bears | pregame | 85, top; 80, third; 66, fifth; 77.5, top | right | Right. |
+| 2026-11-28 | cfb | Auburn at Alabama | 21-20, Q3; 30-23, Q4 | 59, third; 72, top | "iron bowl!"; right, "better!" | Watching: ESPN had Alabama 85% while behind, and Auburn won 30-23; rivalry is not something ESPN marks (backlog). |
+| 2026-11-28 | cfb | USC at UCLA | 14-3 after Q1 | 54, fourth | higher | Watching: behind first-quarter games on billing. |
+

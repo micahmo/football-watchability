@@ -2676,3 +2676,32 @@ stayed at about two per Saturday after the daily cap.
 **College billing's first verdicts were right.** Utah at Arizona (10-14) and Texas Tech at Oklahoma
 State (28-20), both late in the second quarter and both carried by billing inside one score, were
 first and second and drew "right".
+
+## Tenth review (2026-12-05)
+
+Ten reports from 2026-11-26 to 12-04, six right. The first seven NFL verdicts on the record-aware
+planning rating were four right and three "higher". No change.
+
+**NFL: a winning record nfelo doubts.** San Francisco at the Giants (10-1 against 7-3-1, a 7-point
+line) drew "second best game of the non Prime Time window?" from sixth, behind Carolina at
+Minnesota, Buffalo at New England and two primetime games, and Carolina at Minnesota drew "higher",
+"better than pats bills". The Giants' record says more than nfelo does, the reverse of last review's
+losing teams nfelo overrated, and `nflTeamQuality` deliberately never raises a team. Letting a
+record lift a team a quarter of the way toward it by eight games lifts the Giants game one place
+and drops Carolina at Minnesota one, against the same verdicts it is meant to fix; half the way
+gets the Giants game to second but moves seven "right" verdicts. The gaps are a point or two
+(62.5, 62.1 and 61.0 for the three games in question). Watching.
+
+**College: two rivalry games rated "higher".** The Iron Bowl, Auburn up 21-20 midway through the
+third with Alabama a 12.5-point favorite, was third behind Kansas at Oklahoma State (34-34 with 28
+seconds left, rightly top) and Baylor at Houston (0-7 in the first quarter, carried by its billing):
+"iron bowl!". ESPN's win probability had Alabama at 85% while behind, which is most of why the
+board read it as less tense than a one-point game sounds; later, Auburn up 30-23 in the fourth, it
+was top and "better!". Auburn won 30-23, so the 85% was the wrong read and the note the right one. USC at UCLA, 14-3 after a quarter, was fourth behind first-quarter games
+on their billing ("higher", no note). ESPN marks no rivalry games, so lifting them would take a
+table of our own; one note so far. Watching, and on the backlog.
+
+**Upset alerts and the record-aware rating otherwise held.** All three Thanksgiving-week planning
+verdicts (Chiefs at Bills on top, 49ers at Seahawks third, Broncos at Steelers) and Jaguars at
+Bears on top a week later were right.
+
