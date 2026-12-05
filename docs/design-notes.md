@@ -2402,6 +2402,21 @@ name of its own ("Cheez-It Citrus Bowl" is the Citrus Bowl) and keep it where th
 name ("Duke's Mayo Bowl"); checked against all 46 games of the 2025 postseason. Only postseason
 games are read for bowls, so a regular-season note cannot become a chip.
 
+**A playoff game takes full prominence.** Nothing in scoring knew a game was postseason. Every
+College Football Playoff round and every NFL playoff game now scores 1 on `prominence`, before
+kickoff and live; ordinary bowls, conference title games and the Pro Bowl do not. The formula
+already rates most of them near the top: the eleven 2025 playoff games scored 0.83 to 0.94 on the
+formula alone, and the biggest games of 2026-11-28 to 12-05 0.88 to 0.99. So this adds about two to
+six points to a live playoff game and less before kickoff, and matters most where the formula cannot
+see the occasion: a Group of Five playoff team, or a Saturday afternoon wild card slot. It was
+parked in October until the postseason and built before the first round on reasoning alone; the
+first playoff reports are its first test.
+
+Both this and the round chip rest on ESPN's wording, "College Football Playoff Quarterfinal", and
+nothing would fail if it changed: playoff games would quietly score as ordinary bowls. So a college
+postseason note the board cannot read is logged once per game, flagged when it looks like a
+playoff game. The FCS playoff, which the FBS feed carries too, is skipped.
+
 **Byes are ESPN's too.** A scoreboard fetched by date leaves `teamsOnBye` out, so each week's list
 is fetched once by week number and kept. This season's longest is six, in week 11. College has no
 list at all. Wild card weekend is the exception: ESPN lists nobody, in 2024 or 2025. The first

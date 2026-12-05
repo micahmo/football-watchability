@@ -673,6 +673,7 @@ export class LeaguePoller {
       possessionTeamId: receivingNext(raw),
       network: raw.broadcast,
       isFinal: raw.state === "post",
+      playoff: raw.playoff,
     });
 
     const game: Game = {
@@ -727,6 +728,7 @@ export class LeaguePoller {
         conferenceGame: raw.conferenceGame,
         divisionGame: raw.divisionGame,
         startDate: raw.startDate,
+        playoff: raw.playoff,
       }),
     };
   }

@@ -146,6 +146,8 @@ The components are the same for both leagues; what feeds them is not.
 | `stakes` | Both ranked, both top-10, conference game | Division game, both contenders, both winning |
 | `pace` | Scaled around a 55-point total | Scaled around a 45-point total |
 
+Every playoff game, College Football Playoff or NFL, takes full `prominence`, before kickoff and live.
+
 Upcoming games get a separate `anticipation` rating, driven mostly by the spread. How good the
 two teams are comes from the AP rank for college and, for the NFL, from
 [nfelo](https://github.com/greerreNFL/nfelo)'s weekly power ratings, with records standing in

@@ -438,6 +438,8 @@ export interface ScoreInputs {
   overUnder: number | null;
   /** Scores a completed game retrospectively instead of as a live situation. */
   isFinal?: boolean;
+  /** A playoff game, which takes the most prominence there is. */
+  playoff?: boolean;
 }
 
 /**
@@ -588,6 +590,7 @@ function billingCarry(input: ScoreInputs, progress: number): number {
     conferenceGame: input.conferenceGame,
     divisionGame: input.divisionGame,
     startDate: input.startDate,
+    playoff: input.playoff,
   });
   const fade = 1 - Math.pow(progress / BILLING_UNTIL, BILLING_FADE_POWER);
   return clamp((expected / 100) * BILLING_CARRY * fade * contradiction);
@@ -718,6 +721,7 @@ export function scoreGame(input: ScoreInputs): ScoreBreakdown {
         awaySeed: input.away.playoffSeed,
         network: input.network,
         startDate: input.startDate,
+        playoff: input.playoff,
       }) * stillAContest(input),
     swing: swingScore(input.swingMovement),
     upset,
@@ -1058,6 +1062,8 @@ export const TUNING: Record<string, number> = {
   nflRecordTrustGames: NFL_RECORD_TRUST_GAMES,
   nflPlanningCloseness: ANTICIPATION_WEIGHTS.nfl.closeness,
   nflPlanningQuality: ANTICIPATION_WEIGHTS.nfl.quality,
+  // Not a tunable: marks that playoff games take full prominence.
+  playoffProminence: 1,
 };
 
 /** A short, stable stamp for `TUNING`, so two reports can be compared. */
@@ -1274,6 +1280,7 @@ export interface AnticipationInputs {
   conferenceGame: boolean;
   divisionGame: boolean;
   startDate: string;
+  playoff?: boolean;
 }
 
 /**
@@ -1312,6 +1319,7 @@ export function anticipationScore(i: AnticipationInputs): number {
     awaySeed: i.away.playoffSeed,
     network: i.network,
     startDate: i.startDate,
+    playoff: i.playoff,
   });
   const pace = paceScore(i.league, 0, 0, i.overUnder);
   const conference = i.league === "nfl" ? (i.divisionGame ? 1 : 0) : i.conferenceGame ? 1 : 0;

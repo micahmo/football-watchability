@@ -130,6 +130,12 @@ export interface Game {
    */
   driveStart: number | null;
   conferenceGame: boolean;
+  /**
+   * A playoff game: any College Football Playoff round, or an NFL wild card,
+   * divisional, conference championship or Super Bowl. Not an ordinary bowl, a
+   * conference title game or the Pro Bowl.
+   */
+  playoff: boolean;
   /** NFL: both teams in the same division. Meaningless for college. */
   divisionGame: boolean;
   neutralSite: boolean;

@@ -129,9 +129,16 @@ export interface ProminenceInputs {
   awaySeed: number | null;
   network: string | null;
   startDate: string;
+  /** A playoff game. Optional so callers outside the board need not know. */
+  playoff?: boolean;
 }
 
 export function prominenceScore(i: ProminenceInputs): number {
+  // Every playoff game is a national event whoever is in it. The formula already
+  // puts most of them near the top (0.88 to 0.99 for the biggest games of
+  // 2026-11-28 to 12-05), so this mostly lifts what it cannot see: a Group of
+  // Five team in the playoff, or a Saturday afternoon wild card slot.
+  if (i.playoff) return 1;
   if (i.league === "nfl") {
     // No conference tiers to speak of: every NFL team is a major brand, so the
     // differentiation has to come from how good the teams are and when it is on.

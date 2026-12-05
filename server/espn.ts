@@ -216,6 +216,33 @@ function postseasonLabel(comp: any): string | null {
   return round;
 }
 
+/** Games already warned about, so a poll every few seconds logs each once. */
+const unreadNotes = new Set<string>();
+
+/*
+ * The playoff chip and playoff prominence both rest on ESPN's wording, "College
+ * Football Playoff Quarterfinal", and nothing fails if that wording changes: the
+ * games just quietly become ordinary bowls. So a college postseason note this
+ * cannot read is logged. The FCS playoff, which the FBS feed also carries, is
+ * expected and skipped.
+ */
+function warnUnreadNote(event: any, comp: any, label: string | null): void {
+  const id = String(event?.id ?? "");
+  if (!id || unreadNotes.has(id)) return;
+  for (const note of comp?.notes ?? []) {
+    const headline = typeof note?.headline === "string" ? note.headline.trim() : "";
+    if (!headline || /FCS|NCAA|Division/i.test(headline)) continue;
+    const reworded = /Playoff/i.test(headline) && playoffRound(comp) === null;
+    if (!reworded && label !== null) continue;
+    unreadNotes.add(id);
+    console.warn(
+      `[espn] ${event?.shortName ?? id}: postseason note not recognized: "${headline}"` +
+        (reworded ? " (looks like a playoff game, so it gets no round chip or playoff prominence)" : ""),
+    );
+    return;
+  }
+}
+
 /*
  * A conference title game: "SEC Championship", "Big Ten Championship". Not the
  * FCS playoff, which the FBS feed also carries as "FCS Championship - Second
@@ -310,6 +337,8 @@ function normalize(event: any, league: League): RawGame | null {
   const comp = event?.competitions?.[0];
   if (!comp) return null;
   const title = conferenceTitle(comp);
+  const postseason = league === "cfb" && Number(event?.season?.type) === 3 ? postseasonLabel(comp) : null;
+  if (league === "cfb" && Number(event?.season?.type) === 3) warnUnreadNote(event, comp, postseason);
 
   const competitors = comp.competitors ?? [];
   const homeRaw = competitors.find((c: any) => c?.homeAway === "home");
@@ -383,11 +412,19 @@ function normalize(event: any, league: League): RawGame | null {
     conferenceGame: Boolean(comp.conferenceCompetition) || (league === "cfb" && title !== null),
     // Filled in later from the standings feed; the scoreboard does not carry it.
     divisionGame: false,
+    // ESPN's postseason is season type 3. College's also holds every ordinary bowl,
+    // so only a game whose note names a playoff round counts; the NFL's holds the
+    // Pro Bowl, played between "AFC" and "NFC".
+    playoff:
+      Number(event?.season?.type) === 3 &&
+      (league === "cfb"
+        ? playoffRound(comp) !== null
+        : ![home.abbrev, away.abbrev].some((a) => a === "AFC" || a === "NFC")),
     neutralSite: Boolean(comp.neutralSite),
     venue: comp?.venue?.fullName ?? null,
     abroad: abroadOf(comp?.venue?.address),
     week: weekKey(event, league),
-    round: league === "cfb" ? (Number(event?.season?.type) === 3 ? postseasonLabel(comp) : title) : null,
+    round: league === "cfb" ? (Number(event?.season?.type) === 3 ? postseason : title) : null,
     odds: odds?.details ?? null,
     spread: typeof spreadRaw === "number" && Number.isFinite(spreadRaw) ? Math.abs(spreadRaw) : null,
     homeSpread: typeof spreadRaw === "number" && Number.isFinite(spreadRaw) ? spreadRaw : null,
