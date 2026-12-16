@@ -181,6 +181,7 @@ const BOWL_NAMES = [
   "Military", "Independence", "Birmingham", "Armed Forces", "New Mexico", "Arizona",
   "First Responder", "Fenway", "Frisco", "Boca Raton", "Hawaiʻi", "Hawaii", "Gasparilla",
   "Myrtle Beach", "Cure", "LA", "Salute to Veterans", "New Orleans", "Camellia", "Bahamas",
+  "San Juan", "Puerto Rico", "Poinsettia",
 ];
 
 function bowlName(text: string): string | null {
@@ -193,14 +194,19 @@ function bowlName(text: string): string | null {
   return cleaned;
 }
 
+/** Notes that name the FCS or lower-division playoff, which the FBS feed also carries. */
+const OTHER_DIVISION = /FCS|NCAA|Division/i;
+
 /**
  * What a postseason game is, for its chip: the playoff round, with the bowl that
  * hosts it ("CFP Quarterfinal · Rose Bowl"), or an ordinary bowl's name. ESPN's
  * note carries both: "College Football Playoff Quarterfinal at the Rose Bowl
- * Presented by Prudential".
+ * Presented by Prudential". A named game that is not called a bowl, like the
+ * "Frisco Football Classic", is a bowl in all but name and shows its name as is.
  */
 function postseasonLabel(comp: any): string | null {
   const round = playoffRound(comp);
+  let named: string | null = null;
   for (const note of comp?.notes ?? []) {
     const headline = typeof note?.headline === "string" ? note.headline.trim() : "";
     if (!headline) continue;
@@ -212,8 +218,11 @@ function postseasonLabel(comp: any): string | null {
     }
     const bowl = bowlName(headline);
     if (bowl) return bowl;
+    if (named === null && !OTHER_DIVISION.test(headline) && !/Playoff/i.test(headline)) {
+      named = headline.replace(/\s+Presented by .*$/i, "").trim() || null;
+    }
   }
-  return round;
+  return round ?? named;
 }
 
 /** Games already warned about, so a poll every few seconds logs each once. */
@@ -222,22 +231,19 @@ const unreadNotes = new Set<string>();
 /*
  * The playoff chip and playoff prominence both rest on ESPN's wording, "College
  * Football Playoff Quarterfinal", and nothing fails if that wording changes: the
- * games just quietly become ordinary bowls. So a college postseason note this
- * cannot read is logged. The FCS playoff, which the FBS feed also carries, is
- * expected and skipped.
+ * games just quietly become ordinary bowls. So a college postseason note that
+ * mentions the playoff but names no round this can read is logged. The FCS
+ * playoff, which the FBS feed also carries, is expected and skipped.
  */
-function warnUnreadNote(event: any, comp: any, label: string | null): void {
+function warnUnreadNote(event: any, comp: any): void {
   const id = String(event?.id ?? "");
-  if (!id || unreadNotes.has(id)) return;
+  if (!id || unreadNotes.has(id) || playoffRound(comp) !== null) return;
   for (const note of comp?.notes ?? []) {
     const headline = typeof note?.headline === "string" ? note.headline.trim() : "";
-    if (!headline || /FCS|NCAA|Division/i.test(headline)) continue;
-    const reworded = /Playoff/i.test(headline) && playoffRound(comp) === null;
-    if (!reworded && label !== null) continue;
+    if (!headline || OTHER_DIVISION.test(headline) || !/Playoff/i.test(headline)) continue;
     unreadNotes.add(id);
     console.warn(
-      `[espn] ${event?.shortName ?? id}: postseason note not recognized: "${headline}"` +
-        (reworded ? " (looks like a playoff game, so it gets no round chip or playoff prominence)" : ""),
+      `[espn] ${event?.shortName ?? id}: playoff note not recognized, so it gets no round chip or playoff prominence: "${headline}"`,
     );
     return;
   }
@@ -338,7 +344,7 @@ function normalize(event: any, league: League): RawGame | null {
   if (!comp) return null;
   const title = conferenceTitle(comp);
   const postseason = league === "cfb" && Number(event?.season?.type) === 3 ? postseasonLabel(comp) : null;
-  if (league === "cfb" && Number(event?.season?.type) === 3) warnUnreadNote(event, comp, postseason);
+  if (league === "cfb" && Number(event?.season?.type) === 3) warnUnreadNote(event, comp);
 
   const competitors = comp.competitors ?? [];
   const homeRaw = competitors.find((c: any) => c?.homeAway === "home");

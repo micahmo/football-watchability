@@ -2399,8 +2399,10 @@ a quarterfinal ESPN calls "College Football Playoff Quarterfinal at the Rose Bow
 Prudential" read "CFP Quarterfinal", and ordinary bowls had nothing. A playoff game now reads "CFP
 Quarterfinal · Rose Bowl", and any other bowl its name. Names drop the sponsor where the bowl has a
 name of its own ("Cheez-It Citrus Bowl" is the Citrus Bowl) and keep it where the sponsor is the
-name ("Duke's Mayo Bowl"); checked against all 46 games of the 2025 postseason. Only postseason
-games are read for bowls, so a regular-season note cannot become a chip.
+name ("Duke's Mayo Bowl"); checked against all 46 games of the 2025 postseason and all 47 of 2026's.
+A named game that is not called a bowl, the "Frisco Football Classic", is one in all but name and
+shows its name as ESPN writes it, less any "Presented by". Only postseason games are read for
+bowls, so a regular-season note cannot become a chip.
 
 **A playoff game takes full prominence.** Nothing in scoring knew a game was postseason. Every
 College Football Playoff round and every NFL playoff game now scores 1 on `prominence`, before
@@ -2414,8 +2416,9 @@ first playoff reports are its first test.
 
 Both this and the round chip rest on ESPN's wording, "College Football Playoff Quarterfinal", and
 nothing would fail if it changed: playoff games would quietly score as ordinary bowls. So a college
-postseason note the board cannot read is logged once per game, flagged when it looks like a
-playoff game. The FCS playoff, which the FBS feed carries too, is skipped.
+postseason note that mentions the playoff but names no round the board can read is logged once per
+game. The FCS playoff, which the FBS feed carries too, is skipped. Notes that are not about the
+playoff are not logged: any of them now names its game, so an unread one cannot hide a mistake.
 
 **Byes are ESPN's too.** A scoreboard fetched by date leaves `teamsOnBye` out, so each week's list
 is fetched once by week number and kept. This season's longest is six, in week 11. College has no
