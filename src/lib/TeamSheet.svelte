@@ -25,7 +25,7 @@
   import type { Game, ScheduleGame, TeamSchedule } from "../../shared/types";
   import { scoreColor } from "./format";
   import { prefs } from "./prefs.svelte";
-  import { isHidden, reveal } from "./spoilers.svelte";
+  import { clinchesShown, isHidden, reveal } from "./spoilers.svelte";
   import type { TeamRef } from "./team.svelte";
 
   let {
@@ -124,6 +124,19 @@
     return s.replace(/^\S+\s+in\s+/i, "");
   });
 
+  /*
+   * The team's clinch mark spelled out, since the board's mark carries its meaning
+   * only in a tooltip, which a phone never shows. Held back wherever the board
+   * holds back marks, and wherever this sheet holds back the standing: both are
+   * results of other games.
+   */
+  const clinch = $derived.by(() => {
+    const c = schedule?.clinch ?? null;
+    if (c === null || withheld || !clinchesShown()) return null;
+    const label = c.label.trim();
+    return { mark: c.mark, label: label.charAt(0).toUpperCase() + label.slice(1).toLowerCase() };
+  });
+
   /** "Sun Oct 18", above the kickoff time. Built in two parts to leave out the comma. */
   function day(iso: string): string {
     const d = new Date(iso);
@@ -195,6 +208,9 @@
             <p class="sub">
               {#if withheld}record hidden{:else if schedule.record}{schedule.record}{/if}{#if standing}{withheld || schedule.record ? " · " : ""}{standing}{/if}
             </p>
+            {#if clinch}
+              <p class="sub"><span class="mark mono">{clinch.mark}</span>{clinch.label}</p>
+            {/if}
           {/if}
         </div>
         <button type="button" class="close" aria-label="Close" onclick={onclose}>×</button>
@@ -351,6 +367,10 @@
     margin: 1px 0 0;
     font-size: 12px;
     color: var(--text-dim);
+  }
+  .mark {
+    margin-right: 5px;
+    color: var(--text);
   }
   .close {
     margin-left: auto;

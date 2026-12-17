@@ -345,6 +345,7 @@ function teamSchedule(league: League, id: string): Promise<TeamSchedule> {
     return {
       ...s,
       byeWeek: byes?.get(id) ?? null,
+      clinch: roster.find((team) => team.id === id)?.clinch ?? null,
       games: s.games.map((g) =>
         g.state === "post"
           ? g

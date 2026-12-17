@@ -122,7 +122,8 @@
       Late in the season a small mark beside a team's name says where it stands, as ESPN marks its
       standings: <span class="mono">z</span> clinched the division, <span class="mono">y</span>
       clinched a wild card, <span class="mono">*</span> clinched the division and a first-round
-      bye, <span class="mono">e</span> eliminated from playoff contention. While a game you are
+      bye, <span class="mono">e</span> eliminated from playoff contention. A team's season, opened by
+      tapping it, spells its mark out. While a game you are
       avoiding is on the board none are shown, since a result there can change anybody's.
     </p>
 

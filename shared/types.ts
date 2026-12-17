@@ -217,6 +217,8 @@ export interface TeamSchedule {
   standing: string | null;
   /** NFL week number of the bye. */
   byeWeek: number | null;
+  /** NFL only: ESPN's clinch mark and its wording, as on the board's `clinch`. */
+  clinch?: { mark: string; label: string } | null;
   games: ScheduleGame[];
 }
 
