@@ -20,6 +20,8 @@ export interface TeamStanding {
      only knows the teams playing this week, and a viewer setting a preference for
      their own team should not have to wait out its bye. */
   name: string;
+  /** "49ers", as the board names teams. */
+  shortName: string;
   abbrev: string;
   logo: string | null;
   divisionId: string;
@@ -109,6 +111,7 @@ export class StandingsStore {
         const logos = entry?.team?.logos ?? [];
         next.set(teamId, {
           name: String(entry?.team?.displayName ?? entry?.team?.name ?? ""),
+          shortName: String(entry?.team?.shortDisplayName ?? entry?.team?.name ?? ""),
           abbrev: String(entry?.team?.abbreviation ?? ""),
           logo: typeof logos[0]?.href === "string" ? logos[0].href : null,
           divisionId,

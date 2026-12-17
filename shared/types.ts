@@ -219,7 +219,21 @@ export interface TeamSchedule {
   byeWeek: number | null;
   /** NFL only: ESPN's clinch mark and its wording, as on the board's `clinch`. */
   clinch?: { mark: string; label: string } | null;
+  /** NFL only: the team's division as it stands now, in ESPN's order. */
+  division?: { name: string; teams: DivisionTeam[] } | null;
   games: ScheduleGame[];
+}
+
+/** One row of a division's standings. */
+export interface DivisionTeam {
+  id: string;
+  /** "49ers". */
+  name: string;
+  /** "SF". */
+  abbrev: string;
+  logo: string | null;
+  record: string | null;
+  clinch: { mark: string; label: string } | null;
 }
 
 /** A week of the season, for the planning list's week headings. */

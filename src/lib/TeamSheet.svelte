@@ -26,7 +26,7 @@
   import { scoreColor } from "./format";
   import { prefs } from "./prefs.svelte";
   import { clinchesShown, isHidden, reveal } from "./spoilers.svelte";
-  import type { TeamRef } from "./team.svelte";
+  import { openTeam, type TeamRef } from "./team.svelte";
 
   let {
     team,
@@ -137,6 +137,10 @@
     return { mark: c.mark, label: label.charAt(0).toUpperCase() + label.slice(1).toLowerCase() };
   });
 
+  /* The division table, held back on the same terms as the clinch line: its order
+     and records are other games' results. */
+  const division = $derived(withheld || !clinchesShown() ? null : (schedule?.division ?? null));
+
   /** "Sun Oct 18", above the kickoff time. Built in two parts to leave out the comma. */
   function day(iso: string): string {
     const d = new Date(iso);
@@ -215,6 +219,23 @@
         </div>
         <button type="button" class="close" aria-label="Close" onclick={onclose}>×</button>
       </div>
+      {#if division && division.teams.length > 1}
+        <div class="div-strip" aria-label="{division.name} standings">
+          {#each division.teams as t (t.id)}
+            <button
+              type="button"
+              class="div-row mono"
+              class:self={t.id === team.id}
+              disabled={t.id === team.id}
+              title={t.clinch ? `${t.name}: ${t.clinch.label}` : t.name}
+              onclick={() => openTeam({ league: team.league, id: t.id, name: t.name, logo: t.logo })}
+            >
+              <img class="div-logo" src={t.logo} alt="" loading="lazy" /><span class="div-abbr">{t.abbrev}{#if t.clinch}<span class="div-mark">{t.clinch.mark}</span>{/if}</span
+              ><span class="div-rec">{t.record ?? ""}</span>
+            </button>
+          {/each}
+        </div>
+      {/if}
 
       {#if failed}
         <p class="note">Could not load the schedule.</p>
@@ -487,6 +508,55 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--hot);
+  }
+  /* The division on one line under the header, best first, spread evenly across
+     it with equal gaps between the teams. The team itself in bold;
+     each entry opens that team's season. */
+  .div-strip {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 0;
+    margin-bottom: 4px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .div-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 0;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--text-dim);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .div-row.self {
+    color: var(--text);
+    font-weight: 700;
+    cursor: default;
+  }
+  .div-logo {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    flex: none;
+  }
+  .div-abbr {
+    flex: none;
+  }
+  .div-mark {
+    position: relative;
+    top: -3px;
+    margin-left: 1px;
+    font-size: 8.5px;
+    font-weight: 400;
+  }
+  .div-rec {
+    white-space: nowrap;
   }
   .next::after {
     content: "";

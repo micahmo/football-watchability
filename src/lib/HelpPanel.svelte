@@ -113,7 +113,8 @@
 
     <h3>Team schedules</h3>
     <p>
-      Tap a team's logo or name for its whole season, results and what is left. A team you are
+      Tap a team's logo or name for its whole season, results and what is left, and for an NFL
+      team its division as it stands. A team you are
       avoiding asks first while one of its games is hidden.
     </p>
 

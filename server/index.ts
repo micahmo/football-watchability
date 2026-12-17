@@ -329,6 +329,37 @@ function seasonByes(): Promise<Map<string, number>> {
   return byes;
 }
 
+/*
+ * A team's division, best first. The feed lists each division in no useful order
+ * (Miami first in the AFC East at 1-12), so it is sorted by ESPN's playoff seed,
+ * which applies the tiebreakers; a division leader always seeds above the rest of
+ * its division. Before seeds exist, by winning percentage.
+ */
+function divisionOf(
+  roster: Awaited<ReturnType<StandingsStore["roster"]>>,
+  id: string,
+): TeamSchedule["division"] {
+  const own = roster.find((team) => team.id === id);
+  if (!own) return null;
+  const teams = roster
+    .filter((team) => team.divisionId === own.divisionId)
+    .sort(
+      (a, b) =>
+        (a.playoffSeed ?? 99) - (b.playoffSeed ?? 99) || (b.winPct ?? 0) - (a.winPct ?? 0),
+    );
+  return {
+    name: own.divisionName,
+    teams: teams.map((team) => ({
+      id: team.id,
+      name: team.shortName || team.name,
+      abbrev: team.abbrev,
+      logo: team.logo,
+      record: team.record,
+      clinch: team.clinch,
+    })),
+  };
+}
+
 function teamSchedule(league: League, id: string): Promise<TeamSchedule> {
   const key = `${league}:${id}`;
   const held = teamCache.get(key);
@@ -346,6 +377,7 @@ function teamSchedule(league: League, id: string): Promise<TeamSchedule> {
       ...s,
       byeWeek: byes?.get(id) ?? null,
       clinch: roster.find((team) => team.id === id)?.clinch ?? null,
+      division: divisionOf(roster, id),
       games: s.games.map((g) =>
         g.state === "post"
           ? g

@@ -70,10 +70,11 @@ Finished games do not fold, and show six at a time before the expander.
 Tap a team's logo or name anywhere on the board for its season: every result so far, then what is
 left, in order, with the bye week, each opponent's record, every kickoff date, time and channel,
 and the board's rating for any game it is showing. A played game shows the opponent's record
-as it stood after that game; one still to come, their record now.
+as it stood after that game; one still to come, their record now. An NFL team's season also
+shows its division as it stands, one line under the name, best first.
 For a team the viewer is avoiding, while one of its games is hidden, the sheet asks first, and
 showing it reveals that game too. Anybody else's schedule shows a hidden game without its result,
-and leaves out the record and standing until it is no longer hidden.
+and leaves out the record, standing and division until it is no longer hidden.
 
 **Alerts**, optional, off by default. Five kinds, chosen per league: a game becoming worth
 switching to, one turning into something memorable, an upset in progress, the pick of a busy
